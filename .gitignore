@@ -20,3 +20,7 @@ target/
 # Environment and secret files
 .env
 *.properties.local
+
+
+# MySQL database credentials
+src/main/resources/db.properties
