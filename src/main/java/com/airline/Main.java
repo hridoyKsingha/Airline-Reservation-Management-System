@@ -1,25 +1,23 @@
+
 package com.airline;
 
-import java.sql.Connection;
-import java.sql.SQLException;
+import com.airline.ui.LoginFrame;
+import com.formdev.flatlaf.FlatLightLaf;
 
-import com.airline.util.DBConnection;
+import javax.swing.*;
 
 public class Main {
 
     public static void main(String[] args) {
 
-        try {
-            Connection connection = DBConnection.getConnection();
+        SwingUtilities.invokeLater(() -> {
+            try {
+                UIManager.setLookAndFeel(new FlatLightLaf());
+            } catch (Exception e) {
+                System.out.println("Theme could not be loaded.");
+            }
 
-            System.out.println("Database Connected Successfully!");
-
-            connection.close();
-
-        } catch (SQLException e) {
-
-            System.out.println("Database Connection Failed!");
-            e.printStackTrace();
-        }
+            new LoginFrame().setVisible(true);
+        });
     }
 }
