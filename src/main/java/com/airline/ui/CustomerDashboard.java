@@ -1,21 +1,37 @@
 
 package com.airline.ui;
 
-import com.airline.model.Flight;
-import com.airline.model.User;
-import com.airline.model.Seat;
-import com.airline.model.Booking;
-import com.airline.model.Payment;
-
-import com.airline.service.FlightService;
-import com.airline.service.BookingService;
-import com.airline.dao.SeatDAO;
-import com.airline.dao.PaymentDAO;
-
-import javax.swing.*;
-import javax.swing.table.DefaultTableModel;
-import java.awt.*;
+import java.awt.BorderLayout;
+import java.awt.Component;
+import java.awt.FlowLayout;
+import java.awt.Font;
 import java.util.List;
+
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.DefaultListCellRenderer;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JDialog;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JList;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.JTextField;
+import javax.swing.ListSelectionModel;
+import javax.swing.table.DefaultTableModel;
+
+import com.airline.dao.PaymentDAO;
+import com.airline.dao.SeatDAO;
+import com.airline.model.Booking;
+import com.airline.model.Flight;
+import com.airline.model.Payment;
+import com.airline.model.Seat;
+import com.airline.model.User;
+import com.airline.service.BookingService;
+import com.airline.service.FlightService;
 
 public class CustomerDashboard extends JFrame {
 
@@ -266,58 +282,62 @@ public class CustomerDashboard extends JFrame {
 
         JButton payButton = new JButton("Pay Selected Booking");
         JButton ticketButton = new JButton("View Ticket");
+        JButton cancelButton = new JButton("Cancel Selected Booking");
 
         JPanel panel = new JPanel(new BorderLayout(10, 10));
         panel.add(new JScrollPane(historyTable), BorderLayout.CENTER);
+
         JPanel buttonPanel = new JPanel();
         buttonPanel.add(payButton);
         buttonPanel.add(ticketButton);
+        buttonPanel.add(cancelButton);
 
         panel.add(buttonPanel, BorderLayout.SOUTH);
 
         JDialog dialog = new JDialog(this, "My Bookings", true);
-        dialog.setSize(650, 300);
+        dialog.setSize(850, 320);
         dialog.setLocationRelativeTo(this);
         dialog.add(panel);
 
-
+        // View Ticket
         ticketButton.addActionListener(e -> {
 
-    int selectedRow = historyTable.getSelectedRow();
+            int selectedRow = historyTable.getSelectedRow();
 
-    if (selectedRow == -1) {
-        JOptionPane.showMessageDialog(dialog,
-                "Please select a booking first.");
-        return;
-    }
+            if (selectedRow == -1) {
+                JOptionPane.showMessageDialog(dialog,
+                        "Please select a booking first.");
+                return;
+            }
 
-    int bookingId = (int) historyModel.getValueAt(selectedRow, 0);
+            int bookingId = (int) historyModel.getValueAt(selectedRow, 0);
 
-    Booking selectedBooking = bookings.stream()
-            .filter(b -> b.getBookingId() == bookingId)
-            .findFirst()
-            .orElse(null);
+            Booking selectedBooking = bookings.stream()
+                    .filter(b -> b.getBookingId() == bookingId)
+                    .findFirst()
+                    .orElse(null);
 
-    if (selectedBooking == null ||
-            !"CONFIRMED".equals(selectedBooking.getStatus())) {
-        JOptionPane.showMessageDialog(dialog,
-                "Ticket is not available for this booking.");
-        return;
-    }
+            if (selectedBooking == null ||
+                    !"CONFIRMED".equals(selectedBooking.getStatus())) {
+                JOptionPane.showMessageDialog(dialog,
+                        "Ticket is not available for this booking.");
+                return;
+            }
 
-    Payment existingPayment =
-            paymentDAO.getPaymentByBooking(bookingId);
+            Payment existingPayment =
+                    paymentDAO.getPaymentByBooking(bookingId);
 
-    if (existingPayment == null ||
-            !"SUCCESS".equals(existingPayment.getPaymentStatus())) {
-        JOptionPane.showMessageDialog(dialog,
-                "Please complete payment first.");
-        return;
-    }
+            if (existingPayment == null ||
+                    !"SUCCESS".equals(existingPayment.getPaymentStatus())) {
+                JOptionPane.showMessageDialog(dialog,
+                        "Please complete payment first.");
+                return;
+            }
 
-    new TicketFrame(bookingId).setVisible(true);
-});
+            new TicketFrame(bookingId).setVisible(true);
+        });
 
+        // Pay Booking
         payButton.addActionListener(e -> {
 
             int selectedRow = historyTable.getSelectedRow();
@@ -371,6 +391,72 @@ public class CustomerDashboard extends JFrame {
                     bookingId,
                     selectedFlight.getPrice()
             ).setVisible(true);
+        });
+
+        // Cancel Booking
+        cancelButton.addActionListener(e -> {
+
+            int selectedRow = historyTable.getSelectedRow();
+
+            if (selectedRow == -1) {
+                JOptionPane.showMessageDialog(dialog,
+                        "Please select a booking first.");
+                return;
+            }
+
+            int bookingId = (int) historyModel.getValueAt(selectedRow, 0);
+
+            Booking selectedBooking = bookings.stream()
+                    .filter(b -> b.getBookingId() == bookingId)
+                    .findFirst()
+                    .orElse(null);
+
+            if (selectedBooking == null ||
+                    !"CONFIRMED".equals(selectedBooking.getStatus())) {
+
+                JOptionPane.showMessageDialog(dialog,
+                        "Only confirmed bookings can be cancelled.");
+                return;
+            }
+
+            int confirm = JOptionPane.showConfirmDialog(
+                    dialog,
+                    "Are you sure you want to cancel Booking ID "
+                            + bookingId + "?\n\n"
+                            + "The seat will become available again.\n"
+                            + "Payment refund is not automatic.",
+                    "Confirm Cancellation",
+                    JOptionPane.YES_NO_OPTION,
+                    JOptionPane.WARNING_MESSAGE
+            );
+
+            if (confirm != JOptionPane.YES_OPTION) {
+                return;
+            }
+
+            boolean success = bookingService.cancelBooking(
+                    bookingId,
+                    user.getUserId()
+            );
+
+            if (success) {
+
+                JOptionPane.showMessageDialog(dialog,
+                        "Booking cancelled successfully!\n"
+                                + "The seat is now available again.");
+
+                dialog.dispose();
+
+                showBookingHistory();
+
+            } else {
+
+                JOptionPane.showMessageDialog(dialog,
+                        "Booking cancellation failed!\n"
+                                + "Please try again.",
+                        "Cancellation Error",
+                        JOptionPane.ERROR_MESSAGE);
+            }
         });
 
         dialog.setVisible(true);
