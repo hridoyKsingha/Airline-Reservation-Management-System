@@ -21,11 +21,16 @@ public class AuthService {
             return false;
         }
 
+        if (password.length() > 72) {
+            return false;
+        }
+
         User user = new User();
+
         user.setFullName(name.trim());
         user.setEmail(email.trim());
         user.setPassword(password);
-        user.setPhone(phone);
+        user.setPhone(phone == null ? "" : phone.trim());
         user.setRole("CUSTOMER");
 
         return userDAO.register(user);
@@ -34,7 +39,8 @@ public class AuthService {
     public User login(String email, String password) {
 
         if (email == null || email.isBlank()
-                || password == null || password.isBlank()) {
+                || password == null || password.isBlank()
+                || password.length() > 72) {
             return null;
         }
 

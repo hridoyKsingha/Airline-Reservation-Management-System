@@ -29,7 +29,7 @@ public class FlightService {
                 origin.trim(), destination.trim());
     }
 
-    public boolean addFlight(Flight flight) {
+    public boolean addFlight(Flight flight, int totalSeats) {
 
         if (flight == null
                 || flight.getFlightNumber() == null
@@ -40,7 +40,8 @@ public class FlightService {
             return false;
         }
 
-        if (flight.getPrice() <= 0
+        if (totalSeats < 1
+                || flight.getPrice() <= 0
                 || flight.getOrigin().isBlank()
                 || flight.getDestination().isBlank()
                 || flight.getDepartureTime().isAfter(flight.getArrivalTime())
@@ -49,10 +50,11 @@ public class FlightService {
             return false;
         }
 
-        return flightDAO.addFlight(flight);
+        return flightDAO.addFlight(flight, totalSeats);
     }
 
     public boolean updateFlight(Flight flight) {
+
         if (flight == null || flight.getFlightId() <= 0) {
             return false;
         }
@@ -61,6 +63,7 @@ public class FlightService {
     }
 
     public boolean deleteFlight(int flightId) {
+
         if (flightId <= 0) {
             return false;
         }
