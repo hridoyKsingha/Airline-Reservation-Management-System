@@ -27,13 +27,12 @@
 9. [Database Design](#9-database-design)
 10. [Project Structure](#10-project-structure)
 11. [Installation and Setup](#11-installation-and-setup)
-12. [Application Screenshots](#12-application-screenshots)
-13. [Security Considerations](#13-security-considerations)
-14. [Limitations](#14-limitations)
-15. [Future Enhancements](#15-future-enhancements)
-16. [Academic Information](#16-academic-information)
-17. [Project Team](#17-project-team)
-18. [Conclusion](#18-conclusion)
+12. [Security Considerations](#12-security-considerations)
+13. [Limitations](#13-limitations)
+14. [Future Enhancements](#14-future-enhancements)
+15. [Academic Information](#15-academic-information)
+16. [Project Team](#16-project-team)
+17. [Conclusion](#17-conclusion)
 
 ---
 
@@ -209,25 +208,25 @@ The general application workflow is described below.
 Customer Authentication
           |
           v
-     Flight Search
+      Flight Search
           |
           v
-     Flight Selection
+      Flight Selection
           |
           v
-      Seat Selection
+       Seat Selection
           |
           v
-     Booking Creation
+      Booking Creation
           |
           v
-   Simulated Payment
+    Simulated Payment
           |
           v
-   Booking Confirmation
+    Booking Confirmation
           |
           v
-  Electronic Ticket Access
+   Electronic Ticket Access
 ```
 
 ## 6. Technology Stack
@@ -449,37 +448,7 @@ mvn exec:java -Dexec.mainClass="com.airline.Main"
 
 The application should launch through its Java Swing graphical interface when the environment and database configuration are correctly prepared.
 
-## 12. Application Screenshots
-
-This section presents the graphical interfaces of the application.
-
-Add actual screenshots captured from the running application in the `screenshots` directory.
-
-### 12.1 Login Interface
-
-![Login Interface](screenshots/login.png)
-
-### 12.2 Administrator Dashboard
-
-![Administrator Dashboard](screenshots/admin-dashboard.png)
-
-### 12.3 Customer Dashboard
-
-![Customer Dashboard](screenshots/customer-dashboard.png)
-
-### 12.4 Flight Search and Booking
-
-![Flight Booking Interface](screenshots/flight-booking.png)
-
-### 12.5 Seat Selection
-
-![Seat Selection Interface](screenshots/seat-selection.png)
-
-### 12.6 Electronic Ticket
-
-![Electronic Ticket](screenshots/electronic-ticket.png)
-
-## 13. Security Considerations
+## 12. Security Considerations
 
 Security is an important consideration in application development.
 
@@ -493,7 +462,7 @@ The project includes the following security-related practices:
 
 Database credentials should always be maintained outside publicly accessible source code.
 
-## 14. Project Limitations
+## 13. Project Limitations
 
 The current implementation is designed primarily for academic demonstration.
 
@@ -504,7 +473,7 @@ The following limitations should be considered:
 - Email notifications and external airline service integrations are not included.
 - Some operational features may require additional development for production-level deployment.
 
-## 15. Future Enhancements
+## 14. Future Enhancements
 
 The system can be further improved through the following developments:
 
@@ -517,7 +486,7 @@ The system can be further improved through the following developments:
 7. Development of a web-based version.
 8. Cloud-based deployment and centralized database hosting.
 
-## 16. Academic Information
+## 15. Academic Information
 
 | Field | Information |
 |---|---|
@@ -529,14 +498,14 @@ The system can be further improved through the following developments:
 | Programming Language | Java |
 | Database | MySQL |
 
-## 17. Project Team
+## 16. Project Team
 
 | Name | Student ID |
 |---|---|
 | Hridoy Kumar Singha | 232-115-318 |
 | Sunjida Siddiqua | 232-115-255 |
 
-## 18. Conclusion
+## 17. Conclusion
 
 The Airline Reservation Management System represents the practical application of Java programming, Object-Oriented Programming principles, graphical user interface development, and relational database management.
 
