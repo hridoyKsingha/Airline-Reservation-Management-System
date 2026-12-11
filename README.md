@@ -1,134 +1,95 @@
-# ✈️ Airline Reservation Management System
+# Airline Reservation Management System
 
-<p align="center">
-  <strong>A Java-Based Desktop Application for Airline Booking and Reservation Management</strong>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Java-21-orange?style=for-the-badge&logo=openjdk" />
-  <img src="https://img.shields.io/badge/Java%20Swing-GUI-blue?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/MySQL-8.0-blue?style=for-the-badge&logo=mysql" />
-  <img src="https://img.shields.io/badge/Maven-Build-red?style=for-the-badge&logo=apachemaven" />
-</p>
+**A Java-Based Desktop Application for Airline Booking and Reservation Management**
 
 ---
 
-## 📌 Project Overview
+## 1. Project Overview
 
-The **Airline Reservation Management System** is a Java-based desktop application developed to simplify airline flight reservation and management operations.
+The Airline Reservation Management System is a desktop-based application developed using Java and MySQL to manage essential airline reservation activities.
 
-The system provides separate Admin and Customer functionalities, allowing administrators to manage flights and reservations while customers can search flights, select seats, make simulated payments, and access their electronic tickets.
+The application provides separate interfaces for administrators and customers. Administrators can manage flight information and monitor passenger bookings, while customers can search for flights, select seats, make simulated payments, and access their electronic tickets.
 
-The application uses Java Swing for its graphical user interface and MySQL for database management.
+The primary goal of this project is to demonstrate the practical application of Object-Oriented Programming concepts, database connectivity, and graphical user interface development.
 
-## 🎯 Project Objectives
+## 2. Project Objectives
 
-- Automate basic airline reservation operations.
-- Provide a user-friendly desktop interface.
-- Manage flight schedules and seat availability.
-- Simplify customer booking and cancellation.
-- Maintain booking and payment records.
-- Generate electronic tickets for passengers.
+- Develop a structured airline reservation management application.
+- Implement secure user authentication and role-based access.
+- Simplify flight management and ticket booking operations.
+- Maintain accurate passenger, flight, seat, and payment records.
+- Provide an intuitive graphical user interface.
+- Apply Object-Oriented Programming principles in a practical project.
 
-## ✨ Key Features
+## 3. System Features
 
-### 👨‍💼 Admin Panel
-- Admin authentication.
+### 3.1 Administrator Module
+
+- Administrator authentication.
 - Add and update flight information.
 - Manage flight records.
 - View booking and payment information.
-- View final passenger lists.
+- Access final passenger lists.
+- Monitor reservation details.
 
-### 👤 Customer Panel
+### 3.2 Customer Module
+
 - Customer registration and login.
-- Search available flights.
-- View flight details and ticket prices.
+- Search and view available flights.
+- View flight schedules and ticket prices.
 - Select available seats.
 - Book flight tickets.
-- Simulated payment options.
 - View booking history.
 - Cancel eligible bookings.
-- View and print electronic tickets.
+- Access and print electronic tickets.
 
-### 🎫 Ticket Management
+### 3.3 Ticket and Payment Management
+
 - Electronic ticket generation.
-- Passenger and flight information.
-- Seat and booking details.
+- Passenger and flight information display.
+- Booking and seat information.
 - QR code and barcode generation support.
+- Simulated payment methods, including bKash, Nagad, Visa, and MasterCard.
 
-## 🛠️ Technology Stack
+**Note:** Payment functionality is implemented for academic demonstration purposes and does not process real financial transactions.
 
-| Technology | Purpose |
+## 4. Technology Stack
+
+| Technology | Application |
 |---|---|
-| Java 21 | Core programming language |
-| Java Swing | Graphical User Interface |
-| MySQL 8.0 | Database management |
+| Java 21 | Core application development |
+| Java Swing | Graphical user interface |
+| MySQL 8.0 | Relational database management |
 | JDBC | Database connectivity |
-| Maven | Dependency and build management |
+| Apache Maven | Project build and dependency management |
 | BCrypt | Password hashing |
 | ZXing | QR code and barcode generation |
-| Git & GitHub | Version control |
+| Git and GitHub | Version control and project hosting |
 
-## 🗄️ Database Design
+## 5. Database Structure
 
-The application uses MySQL with the following main tables:
+The application uses a MySQL relational database with the following primary tables:
 
-- `users` — Customer and administrator information.
-- `flights` — Flight details and schedules.
-- `seats` — Seat availability and assignment.
-- `bookings` — Passenger booking records.
-- `payments` — Payment transaction records.
+| Table | Description |
+|---|---|
+| `users` | Stores administrator and customer information |
+| `flights` | Stores flight details and schedules |
+| `seats` | Maintains seat information and availability |
+| `bookings` | Stores passenger reservation records |
+| `payments` | Maintains payment transaction records |
 
-## ⚙️ Installation and Setup
+## 6. Application Architecture
 
-### Prerequisites
+The project follows a layered structure to separate application responsibilities.
 
-Make sure you have installed:
+- **Model Layer:** Represents application entities and data structures.
+- **DAO Layer:** Handles database operations and data access.
+- **Service Layer:** Contains application logic and business rules.
+- **UI Layer:** Provides graphical interfaces and user interaction.
 
-- JDK 21 or later
-- Apache Maven
-- MySQL Server 8.0 or compatible
-- Visual Studio Code or IntelliJ IDEA
+This structure improves code organization, readability, and maintainability.
 
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/hridoyKsingha/Airline-Reservation-Management-System.git
-```
-
-### 2. Open the Project
-
-```bash
-cd Airline-Reservation-Management-System
-```
-
-### 3. Configure the Database
-
-1. Start MySQL Server.
-2. Open MySQL Workbench.
-3. Create the database:
-
-```sql
-CREATE DATABASE airline_reservation;
-```
-
-4. Configure your database connection in the project's local `db.properties` file.
-
-**Important:** Never upload database passwords or private credentials to GitHub.
-
-### 4. Build the Project
-
-```bash
-mvn clean package
-```
-
-### 5. Run the Application
-
-```bash
-mvn exec:java -Dexec.mainClass="com.airline.Main"
-```
-
-## 📁 Project Structure
+## 7. Project Structure
 
 ```text
 Airline-Reservation-Management-System/
@@ -151,62 +112,100 @@ Airline-Reservation-Management-System/
 └── README.md
 ```
 
-## 🔐 Security
+## 8. Installation and Execution
+
+### Prerequisites
+
+Ensure that the following software is installed:
+
+- JDK 21 or later
+- Apache Maven
+- MySQL Server 8.0 or compatible
+- MySQL Workbench
+- Visual Studio Code or IntelliJ IDEA
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/hridoyKsingha/Airline-Reservation-Management-System.git
+```
+
+### Step 2: Navigate to the Project Directory
+
+```bash
+cd Airline-Reservation-Management-System
+```
+
+### Step 3: Configure the Database
+
+Start MySQL Server and create the project database:
+
+```sql
+CREATE DATABASE airline_reservation;
+```
+
+Configure the local database connection properties in `db.properties` with the appropriate MySQL connection details.
+
+Ensure that the required database tables are created before running the application.
+
+**Important:** Database credentials and other sensitive configuration details must remain private and must not be committed to the public repository.
+
+### Step 4: Build the Application
+
+```bash
+mvn clean package
+```
+
+### Step 5: Run the Application
+
+```bash
+mvn exec:java -Dexec.mainClass="com.airline.Main"
+```
+
+## 9. Security Considerations
 
 - Password hashing using BCrypt.
-- Role-based access for Admin and Customer.
-- Database access through JDBC.
-- Sensitive database configuration excluded from version control.
+- Separate administrator and customer access.
+- Input validation during authentication and registration.
+- Database credentials excluded from version control.
+- Database operations handled through JDBC.
 
-## 💳 Payment Information
+## 10. Academic Information
 
-The project includes simulated payment methods such as:
-
-- bKash
-- Nagad
-- Visa
-- MasterCard
-
-**Note:** Payment functionality is developed for academic demonstration purposes. It does not process real financial transactions.
-
-## 🎓 Academic Information
-
-| Field | Details |
+| Field | Information |
 |---|---|
 | University | Metropolitan University, Sylhet |
 | Course Name | Object Oriented Programming Lab |
 | Course Code | CSE-222 |
+| Project Title | Airline Reservation Management System |
 | Project Type | Academic Group Project |
 
-## 👥 Project Team
+## 11. Project Team
 
 | Name | Student ID |
 |---|---|
-| Hridoy Kumar Singha | 22222 |
-| HKS | 3333 |
+| Hridoy Kumar Singha | 232-115-318 |
+| Sunjida Siddiqua | 232-115-255 |
 
-## 🚀 Future Improvements
+## 12. Future Enhancements
 
-- Online payment gateway integration.
-- Email booking confirmation.
+The system can be extended with the following improvements:
+
+- Integration with a real payment gateway.
+- Automated email notifications and booking confirmations.
 - Advanced flight search and filtering.
-- Enhanced reporting and analytics.
-- Deployment of a web-based version.
+- Comprehensive administrative reports and analytics.
+- Development of a web-based version of the application.
 
-## 👨‍💻 Contributors
+## 13. Conclusion
 
-**Hridoy Kumar Singha**
+The Airline Reservation Management System demonstrates how Java-based desktop application development and relational database management can be combined to implement an organized airline reservation solution.
 
-- GitHub: [@hridoyKsingha](https://github.com/hridoyKsingha)
-- LinkedIn: [Hridoy Kumar Singha](https://www.linkedin.com/in/hridoy-kumar-singha/)
-- Facebook: [Hridoy Kumar Singha](https://www.facebook.com/hridoyKsingha)
+Through this project, practical experience was gained in Object-Oriented Programming, Java Swing, JDBC, MySQL, software architecture, and collaborative development using Git and GitHub.
 
 ---
 
-<p align="center">
-  <strong>Developed with ❤️ using Java, Swing and MySQL</strong>
-</p>
+**Developed as an academic project for the Object Oriented Programming Lab (CSE-222).**
 
-<p align="center">
-  © 2026 Airline Reservation Management System
-</p>
+**Metropolitan University, Sylhet**
+
